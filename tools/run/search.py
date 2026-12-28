@@ -15,15 +15,17 @@ MOVES = {'U': [('up', 32)], 'J': [('up+cross', 22), ('up', 18)], 'S': [('up+squa
          'R': [('right', 14), ('up', 18)], 'LJ': [('up+cross', 22), ('up+left', 18)], 'RJ': [('up+cross', 22), ('up+right', 18)],
          'W': [('-', 24), ('up', 16)], 'B': [('down', 16), ('up+cross', 24), ('up', 16)]}
 GOOD, LEAST = 380000, 60000
-if os.path.exists(PATH): path = json.load(open(PATH)); g.load(1)
-else:
-    g.enter_level(); g.save(1); path = []
+path = json.load(open(PATH)) if os.path.exists(PATH) else []
+if path: g.load(1)
+else: g.enter_level(); g.save(1)
 def replay():
     g.load(1)
     for m in path: g.run(MOVES[m]) if m in MOVES else g.run([('up', 100), ('-', 700)])
 def alive(z1, y1):
-    g.run([('-', 60)])
-    if g.level() != 0x9: return True
+    """A death shows only when the game puts Crash back, about four seconds later: wait that long, spinning now and then against what walks into him."""
+    for _ in range(8):
+        g.run([('square', 4), ('-', 26)])
+        if g.level() != 0x9: return True
     x, y, z = g.pos(); return abs(z - z1) < 150000 and y > y1 - 300000
 def done():
     json.dump(path, open(PATH, 'w')); g.shot(f'{OUT}/end.png'); print(f'SEARCH OK: level left after {len(path)} moves, now level {g.level():#x}'); sys.exit(0)
@@ -31,7 +33,7 @@ tried = [set() for _ in range(2000)]; replay(); g.save(2); best_z = g.pos()[2]; 
 while time.time() - T0 < MINUTES * 60:
     d = len(path); x0, y0, z0 = g.pos(); picks = []
     for name, move in MOVES.items():
-        if name in tried[d]: continue
+        if name in tried[d] or (name in ('W', 'B') and path[-1:] in (['W'], ['B'])): continue      # one wait at a time: waiting is not a way on
         g.load(2); g.run(move)
         if g.level() != 0x9: path.append(name); done()
         x1, y1, z1 = g.pos(); gain = z0 - z1
