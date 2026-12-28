@@ -26,7 +26,7 @@ def alive(z1, y1):
     for _ in range(8):
         g.run([('square', 4), ('-', 26)])
         if g.level() != 0x9: return True
-    x, y, z = g.pos(); return abs(z - z1) < 150000 and y > y1 - 300000
+    x, y, z = g.pos(); return z - z1 < 150000 and y > y1 - 300000          # put back = z goes up again (he slides on a little after a move)
 def done():
     json.dump(path, open(PATH, 'w')); g.shot(f'{OUT}/end.png'); print(f'SEARCH OK: level left after {len(path)} moves, now level {g.level():#x}'); sys.exit(0)
 tried = [set() for _ in range(2000)]; replay(); g.save(2); best_z = g.pos()[2]; backs = 0
