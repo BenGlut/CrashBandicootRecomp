@@ -1,0 +1,54 @@
+# Made by psxrecomp's probe_disc.py from the owner's disc (shared/new_port.py). What the study finds is added by hand, with its reason.
+
+[game]
+name = "Crash Bandicoot"
+id = "SCES-00344"
+players = 1
+exe = "disc/SCES_003.44"
+disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
+load_address = "0x80010000"
+entry_pc = "0x800407FC"
+text_size = "0x00046800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Crash Bandicoot (Europe).bin"
+cue_name = "Crash Bandicoot (Europe).cue"
+boot_exe = "SCES_003.44"
+known_boot_sha256 = ["2dadd767b22afa6131a80fe194525427f57f17a07926426c683f495c3e85a764"]
+known_sizes = [629623344]
+known_md5 = [
+  "c50abf968e9c2edff47ad8235d84c04a",
+]
+known_sha1 = [
+  "e95b3dd1deebf32f33a7194535353cc8f2d7cab5",
+]
+known_crc32 = [
+  "fd11eb1e",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "Crash Bandicoot Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "603a274bceb6b13beebbcb686c86c39c4e561e946f827e739a9fd219fb7201aa"

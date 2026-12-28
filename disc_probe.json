@@ -1,0 +1,31 @@
+{
+  "cue_path": "ISO/Crash Bandicoot (Europe).cue",
+  "cue_name": "Crash Bandicoot (Europe).cue",
+  "bin_name": "Crash Bandicoot (Europe).bin",
+  "track_count": 1,
+  "data_track_size": 629623344,
+  "data_track_md5": "c50abf968e9c2edff47ad8235d84c04a",
+  "data_track_sha1": "e95b3dd1deebf32f33a7194535353cc8f2d7cab5",
+  "data_track_crc32": "fd11eb1e",
+  "boot_exe": "SCES_003.44",
+  "serial": "SCES-00344",
+  "serial_exe": "SCES_003.44",
+  "volume_id": "SCES-00344",
+  "display_name": "Crash Bandicoot",
+  "load_address": "0x80010000",
+  "entry_pc": "0x800407FC",
+  "text_size": "0x00046800",
+  "stack_base": "0x801FFFF0",
+  "require_cue": true,
+  "required_disc_fp": "603a274bceb6b13beebbcb686c86c39c4e561e946f827e739a9fd219fb7201aa",
+  "boot_exe_sha256": "2dadd767b22afa6131a80fe194525427f57f17a07926426c683f495c3e85a764",
+  "seed_count": 562,
+  "warnings": [
+    "cue has only 1 TRACK \u2014 Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}

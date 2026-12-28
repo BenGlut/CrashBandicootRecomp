@@ -1,0 +1,8 @@
+# Crash Bandicoot: symbol map (psxrecomp/docs/SYMBOLS.md).
+
+[[func]]
+pc = 0x800407FC
+name = "BootEntry"
+emit = false
+status = "guessed"
+note = "SYSTEM.CNF / EXE entry PC (probe seed)"
