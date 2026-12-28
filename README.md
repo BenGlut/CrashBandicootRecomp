@@ -44,7 +44,7 @@ Captured from this port, at four times the console's resolution. Scripts played 
 | | |
 |:---:|:---:|
 | <img src="docs/screenshots/title.jpg" alt="The title menu with Start, Load Game, Password and Options" width="380"><br>Title menu | <img src="docs/screenshots/map.jpg" alt="The island map with N. Sanity Beach" width="380"><br>The map |
-| <img src="docs/screenshots/beach.jpg" alt="Crash on the sand among crates" width="380"><br>N. Sanity Beach | <img src="docs/screenshots/path.jpg" alt="Crash runs along a jungle path" width="380"><br>The jungle path |
+| <img src="docs/screenshots/beach.jpg" alt="Crash on the sand among crates" width="380"><br>N. Sanity Beach | <img src="docs/screenshots/path.jpg" alt="Crash runs along a log over a river" width="380"><br>A river level |
 
 ## What works
 
