@@ -23,8 +23,8 @@ def replay():
     for m in path: g.run(MOVES[m]) if m in MOVES else g.run([('up', 100), ('-', 700)])
 def alive(z1, y1):
     """A death shows only when the game puts Crash back, about four seconds later: wait that long, spinning now and then against what walks into him."""
-    for _ in range(8):
-        g.run([('square', 4), ('-', 26)])
+    for _ in range(4):
+        g.run([('square', 4), ('-', 41)])
         if g.level() != 0x9: return True
     x, y, z = g.pos(); return z - z1 < 150000 and y > y1 - 300000          # put back = z goes up again (he slides on a little after a move)
 def done():
