@@ -7,13 +7,9 @@ import json, os, sys, time
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.insert(0, os.path.join(W, 'tools', 'run'))
 from dbg import call
-from level import Game
+from level import Game, MOVES
 g = Game(); OUT = f'{W}/logs/search'; os.makedirs(OUT, exist_ok=True); PATH = f'{W}/work/path.json'
 MINUTES = float(sys.argv[1] if len(sys.argv) > 1 else 35); T0 = time.time()
-MOVES = {'U': [('up', 32)], 'J': [('up+cross', 22), ('up', 18)], 'S': [('up+square', 6), ('up', 26)], 'UL': [('up+left', 14), ('up', 18)],
-         'UR': [('up+right', 14), ('up', 18)], 'JS': [('up+cross', 14), ('up+square', 6), ('up', 20)], 'L': [('left', 14), ('up', 18)],
-         'R': [('right', 14), ('up', 18)], 'LJ': [('up+cross', 22), ('up+left', 18)], 'RJ': [('up+cross', 22), ('up+right', 18)],
-         'W': [('-', 24), ('up', 16)], 'B': [('down', 16), ('up+cross', 24), ('up', 16)]}
 GOOD, LEAST = 380000, 60000
 path = json.load(open(PATH)) if os.path.exists(PATH) else []
 if path: g.load(1)

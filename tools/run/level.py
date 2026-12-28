@@ -3,6 +3,10 @@ Memory (NOTES.md): the level number 0x800563F0 (0x19 title and map, 0x9 N. Sanit
 his x, y, z at +0x80 of it (forward = z goes down)."""
 import struct, sys, time
 from dbg import call, picture
+MOVES = {'U': [('up', 32)], 'J': [('up+cross', 22), ('up', 18)], 'S': [('up+square', 6), ('up', 26)], 'UL': [('up+left', 14), ('up', 18)],
+         'UR': [('up+right', 14), ('up', 18)], 'JS': [('up+cross', 14), ('up+square', 6), ('up', 20)], 'L': [('left', 14), ('up', 18)],
+         'R': [('right', 14), ('up', 18)], 'LJ': [('up+cross', 22), ('up+left', 18)], 'RJ': [('up+cross', 22), ('up+right', 18)],
+         'W': [('-', 24), ('up', 16)], 'B': [('down', 16), ('up+cross', 24), ('up', 16)]}
 B = dict(start=0x8, up=0x10, right=0x20, down=0x40, left=0x80, cross=0x4000, square=0x8000, circle=0x2000)
 class Game:
     def __init__(self):
