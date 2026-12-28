@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(W, 'tools', 'run'))
 from dbg import call, frames, picture
 if len(sys.argv) < 2: sys.exit(__doc__)
 MINUTES = float(sys.argv[1]); random.seed(1997)
-LEVEL = 0x8005F684; ASK = LEVEL + 4; WARP = 0x02
+LEVEL = 0x800563F0; ASK = LEVEL + 4; WARP = 0x02
 ROUND = [0x1E, 0x0F, 0x17, 0x1B, 0x23, 0x0E, 0x13, 0x19, 0x0A, 0x06, 0x0C, 0x1D, 0x27, 0x29, 0x11]
 B = dict(up=0x10, right=0x20, down=0x40, left=0x80, cross=0x4000, square=0x8000, circle=0x2000)
 def lid(): return int.from_bytes(bytes.fromhex(call('read_ram', addr=hex(LEVEL), len=4)['hex']), 'little')

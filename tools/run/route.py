@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""route.py load | save | lang <n>: drive the running game (port 4474) by the level number in memory. Pictures: logs/route. Exit 0 = seen.
+"""route.py load | save | lang <n>: drive the running game (port 4481) by the level number in memory. Pictures: logs/route. Exit 0 = seen.
 DISC=2 in front: the American program (its own level address and save name).
 save      the title, New Game, START until the warp room, the LOAD/SAVE screen, a save named ABC on saves-test/card1.mcd.
 load      the title, Load Game, the save in saves-test/card1.mcd, the warp room, Turtle Woods, with sound and no unknown call.
@@ -13,10 +13,10 @@ sys.path.insert(0, os.path.join(W, 'tools', 'run'))
 from dbg import call, frames, picture
 if sys.argv[1:2] not in (['load'], ['save'], ['lang']): sys.exit(__doc__)
 GOAL = sys.argv[1]; N = int(sys.argv[2]) if GOAL == 'lang' else 0
-US = os.environ.get('DISC') == '2'; SAVE = b'BASCUS-94154' if US else b'BESCES-00967'
+US = os.environ.get('DISC') == '2'; SAVE = b'BASCUS-94154' if US else b'BESCES-00344'
 def t(n): return n * 6 // 5 if US else n          # the same time at 60 VBlanks a second as at 50
 OUT = f'{W}/logs/route'; os.makedirs(OUT, exist_ok=True)
-LEVEL = 0x8005F3EC if os.environ.get('DISC') == '2' else 0x8005F684; TITLE, WARP, INTRO = 0x3C, 0x02, 0x1C             # NOTES.md, "Memory"
+LEVEL = 0x800563F0 if os.environ.get('DISC') == '2' else 0x800563F0; TITLE, WARP, INTRO = 0x3C, 0x02, 0x1C             # NOTES.md, "Memory"
 B = dict(start=0x8, up=0x10, right=0x20, down=0x40, left=0x80, cross=0x4000)
 def lid(): return int.from_bytes(bytes.fromhex(call('read_ram', addr=hex(LEVEL), len=4)['hex']), 'little')
 def shot(n): picture(f'{OUT}/{GOAL}{N or ""}-{n}.png'); frames(10)          # the picture is written at the next frame

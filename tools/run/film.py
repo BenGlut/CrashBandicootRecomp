@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(W, 'tools', 'run'))
 from dbg import call, frames, hd_counts
 if len(sys.argv) < 2: sys.exit(__doc__)
 OUT = os.path.abspath(sys.argv[1]); LOOK = sys.argv[2:3] == ['look']; os.makedirs(f'{OUT}/frames', exist_ok=True)
-NEED = 1500; LEVEL = 0x8005F684; ASK = LEVEL + 4; WARP = 0x02; SCENE = int(os.environ.get('LEVEL_ID', '1E'), 16)
+NEED = 1500; LEVEL = 0x800563F0; ASK = LEVEL + 4; WARP = 0x02; SCENE = int(os.environ.get('LEVEL_ID', '1E'), 16)
 B = dict(start=0x8, up=0x10, right=0x20, down=0x40, left=0x80, cross=0x4000, square=0x8000, circle=0x2000)
 DEFAULT = ('50 -,90 up,16 up+square,60 up,30 up+cross,50 up,16 up+square,40 up,30 left,16 square,30 right,60 up,30 up+cross,24 up+cross,40 up,'
            '16 up+square,70 up,30 up+cross,60 up,16 square,40 up,20 right,30 up+cross,60 up,20 left,16 up+square,80 up,30 up+cross,70 up,16 up+square,'

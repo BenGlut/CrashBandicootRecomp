@@ -6,19 +6,19 @@
 # kit.sh soak <built kit folder> <min>  open it, PLAY, load that save and play at normal speed on the real sound device, the volume at 0.
 # The disc is given with --disc at the first opening: the system's file window cannot be scripted. Windows hidden (SHOW=1: shown). The setup's
 # clicks and the way they are sent are those of the Spyro project's kit.sh. The launcher's waits are pictures of its own window, which runs
-# uncapped here: they are very long, or the script would end, and the launcher close, while the HD pack is being made. Pictures and logs in logs/kit. The debug port is the project's, 4474.
+# uncapped here: they are very long, or the script would end, and the launcher close, while the HD pack is being made. Pictures and logs in logs/kit. The debug port is the project's, 4481.
 source "$(dirname "$0")/env.sh"; MODE="$1"; L="$W/logs/kit"; CUE="$W/$CUE"; mkdir -p "$L" logs/shots
-export PSX_PORT=4474
-busy() { lsof -nP -iTCP:4474 -sTCP:LISTEN >/dev/null 2>&1; }
-free_port() { local n=0; while busy && [ $n -lt 150 ]; do sleep 2; n=$((n + 1)); done; busy && { echo "FAILED: port 4474 stays taken"; exit 1; }; return 0; }
+export PSX_PORT=4481
+busy() { lsof -nP -iTCP:4481 -sTCP:LISTEN >/dev/null 2>&1; }
+free_port() { local n=0; while busy && [ $n -lt 150 ]; do sleep 2; n=$((n + 1)); done; busy && { echo "FAILED: port 4481 stays taken"; exit 1; }; return 0; }
 R=""; stop() { [ -n "$R" ] && { kill $R 2>/dev/null; pkill -P $R 2>/dev/null; wait $R 2>/dev/null; }; R=""
-  for p in $(lsof -nP -t -iTCP:4474 -sTCP:LISTEN 2>/dev/null); do kill $p 2>/dev/null; done; return 0; }; trap stop EXIT
+  for p in $(lsof -nP -t -iTCP:4481 -sTCP:LISTEN 2>/dev/null); do kill $p 2>/dev/null; done; return 0; }; trap stop EXIT
 HIDE="LNG_TEST_HIDDEN=1 PSX_HIDDEN_WINDOW=1"; [ -n "${SHOW:-}" ] && HIDE=""
 open_kit() {                       # open_kit <name> <seconds to wait for the game> <launcher script> [arguments]: what a double click does
   local name="$1" limit="$2" script="$3" t; shift 3; free_port; t=$(date +%s)
   ( cd "$K" && exec env -i HOME="$HOME" USER="$USER" TERM=xterm TMPDIR="$TMPDIR" PSX_VSYNC=0 $HIDE PSX_DEBUG_SERVER=1 PSX_X_INPUT_INJECT_FULL=1 \
       ${SILENT:+SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy} LNG_SCRIPT="$script" \
-      zsh -lc '[ -n "$1" ] && PATH="$1:$PATH"; shift; exec ./Crash_Bandicoot_2 "$@"' kit "${KIT_PATH:-/opt/homebrew/bin:$HOME/.local/bin}" "$@" ) > "$L/$name.log" 2>&1 & R=$!
+      zsh -lc '[ -n "$1" ] && PATH="$1:$PATH"; shift; exec ./Crash_Bandicoot "$@"' kit "${KIT_PATH:-/opt/homebrew/bin:$HOME/.local/bin}" "$@" ) > "$L/$name.log" 2>&1 & R=$!
   while [ $(( $(date +%s) - t )) -lt "$limit" ]; do
     sleep 2
     busy && { echo "$name: the game runs $(( $(date +%s) - t )) s after opening"; return 0; }
@@ -34,12 +34,12 @@ own_port() {                        # the setup starts the game again without ou
 import re, sys
 p = sys.argv[1]; s = open(p).read()
 if not re.search(r'(?m)^debug_port\s*=', s):
-    s, n = re.subn(r'(?m)^\[runtime\][ \t]*$', '[runtime]\ndebug_port = 4474', s, count=1)
+    s, n = re.subn(r'(?m)^\[runtime\][ \t]*$', '[runtime]\ndebug_port = 4481', s, count=1)
     if not n: sys.exit('no [runtime] in ' + p)
     open(p, 'w').write(s)
 PY
 }
-saved() { local f; C=""; for f in $(find "$K" -name card1.mcd); do head -c 8192 "$f" | grep -q BESCES-00967 && { C="$f"; return 0; }; done; return 1; }
+saved() { local f; C=""; for f in $(find "$K" -name card1.mcd); do head -c 8192 "$f" | grep -q BESCES-00344 && { C="$f"; return 0; }; done; return 1; }
 route() { local name="$1" rc; shift; rm -rf logs/route
   "$PY" "$@" > "$L/route-$name.log" 2>&1; rc=$?; mkdir -p "$L/$name"; [ -d logs/route ] && cp -R logs/route/. "$L/$name/"
   grep -E "^(ROUTE|FAILED|level|warp|title|SOAK|interpreter)" "$L/route-$name.log" | cut -c1-220 | tail -${TAIL:-14}; [ $rc = 0 ] || exit $rc
@@ -58,7 +58,7 @@ again)
   K="$2"; saved || { echo "FAILED: this kit holds no save: run 'first' before"; exit 1; }
   M="$K/build-release/mods"; [ -d "$M" ] || { echo "FAILED: no $M"; exit 1; }
   [ -f "$M/state.toml" ] && { echo "the setup left a state.toml:"; cat "$M/state.toml"; }
-  printf 'format_version = 2\n\n[[package]]\nid = "crash2.hd-textures"\nversion = "1.0.0"\n\n[[feature]]\npackage_id = "crash2.hd-textures"\nid = "hd-textures"\nenabled = true\n' > "$M/state.toml"
+  printf 'format_version = 2\n\n[[package]]\nid = "crash1.hd-textures"\nversion = "1.0.0"\n\n[[feature]]\npackage_id = "crash1.hd-textures"\nid = "hd-textures"\nenabled = true\n' > "$M/state.toml"
   SILENT=1 open_kit again 1500 "$(play again)"                # no --disc: the choice must have been kept
   CARD="$C" route load tools/run/route.py load
   "$PY" -c 'import sys; sys.path.insert(0, "tools/run"); from dbg import call; h = call("hd_textures"); print("HD:", {k: v for k, v in h.items() if isinstance(v, (bool, int))}); sys.exit(0 if h.get("applied_draws") else "FAILED: the HD pack replaced nothing")' || exit 1

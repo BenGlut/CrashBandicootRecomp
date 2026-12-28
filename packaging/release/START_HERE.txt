@@ -2,9 +2,11 @@ Crash Bandicoot Recompiled @VERSION@
 
 1. Open Crash_Bandicoot (Crash_Bandicoot.exe on Windows).
 2. In the setup window, click "Browse Disc" and choose the .cue file of your own
-   Crash Bandicoot disc, SCES-00344.
+   Crash Bandicoot disc, SCES-00344 (Europe).
 3. Click "Generate & rebuild" and wait. The game is built on your computer.
+4. The launcher opens by itself: click "Confirm BIOS and Disc", then "Play".
 
+On macOS and Linux the setup needs Python 3.11 or newer (the 3.9 of macOS is not enough).
 No game disc, game code or retail BIOS is included. OpenBIOS is bundled.
 Your memory cards are inside this folder, in saves or in build-release/saves.
 What you need and how to install the build tools: README.md.

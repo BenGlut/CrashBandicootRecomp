@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(W, 'tools', 'run'))
 from dbg import call, frames, hd_counts
 if len(sys.argv) < 2: sys.exit(__doc__)
 OUT = os.path.abspath(sys.argv[1]); os.makedirs(OUT, exist_ok=True)
-LEVEL = 0x8005F684; ASK = LEVEL + 4; TITLE, WARP = 0x3C, 0x02
+LEVEL = 0x800563F0; ASK = LEVEL + 4; TITLE, WARP = 0x3C, 0x02
 def lid(): return int.from_bytes(bytes.fromhex(call('read_ram', addr=hex(LEVEL), len=4)['hex']), 'little')
 def ok(r):
     if not r.get('ok'): sys.exit(f'FAILED: {r}')

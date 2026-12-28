@@ -1,0 +1,46 @@
+"""level.py: N. Sanity Beach on a paused, stepped game (PSX_X_DEBUG_PAUSE=1): entry from the title, pad, save states, Crash's position.
+Memory (NOTES.md): the level number 0x800563F0 (0x19 title and map, 0x9 N. Sanity Beach); Crash x, y, z at 0x800926CC (forward = z goes down)."""
+import struct, sys, time
+from dbg import call, picture
+B = dict(start=0x8, up=0x10, right=0x20, down=0x40, left=0x80, cross=0x4000, square=0x8000, circle=0x2000)
+class Game:
+    def __init__(self):
+        for _ in range(120):
+            try: call('frame'); return
+            except (OSError, ValueError): time.sleep(0.5)
+        sys.exit('FAILED: the debug server never answered')
+    def ok(self, r):
+        if not r.get('ok'): sys.exit(f'FAILED: {r}')
+        return r
+    def read(self, a, n): return bytes.fromhex(call('read_ram', addr=hex(a), len=n)['hex'])
+    def level(self): return struct.unpack('<I', self.read(0x800563F0, 4))[0]
+    def pos(self): return struct.unpack('<3i', self.read(0x800926CC, 12))
+    def pad(self, keys): self.ok(call('set_input', port=1, buttons=hex(0xFFFF ^ sum(B[k] for k in keys.split('+') if k != '-')), connected=1))
+    def step(self, n):
+        while n > 0:
+            k = min(n, 250); self.ok(call('step', frames=k, wait=True)); n -= k
+    def run(self, move):
+        for keys, n in move: self.pad(keys); self.step(n)
+    def state(self, op, slot):
+        self.ok(call('savestate', slot=slot, op=op)); limit = time.time() + 60
+        while True:
+            self.step(1)
+            if not call('savestate_status').get('pending'): break
+            if time.time() > limit: sys.exit(f'FAILED: state {op} {slot} stays pending')
+        if not call('savestate_status').get('last_ok'): sys.exit(f'FAILED: state {op} {slot}')
+    def save(self, slot): self.state('save', slot)
+    def load(self, slot): self.state('load', slot)
+    def shot(self, path): self.step(2); picture(path); self.step(2)
+    def enter_level(self):
+        """title, START, the map, N. Sanity Beach, 700 frames: the same way every time, counted in stepped frames"""
+        call('turbo', enabled=1); limit = time.time() + 300
+        while self.level() != 0x19 or call('frame')['frame'] < 2600:
+            if time.time() > limit: sys.exit('FAILED: the title never came')
+            time.sleep(0.2)
+        self.ok(call('pause')); self.step(300)
+        self.run([('cross', 8), ('-', 500), ('cross', 8)])
+        for _ in range(300):
+            self.run([('-', 10)])
+            if self.level() == 0x9: break
+        else: sys.exit('FAILED: N. Sanity Beach never came')
+        self.run([('-', 700)])
