@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="128" viewBox="0 0 640 128" role="img" aria-label="Crash Bandicoot Recompiled">
+  <rect width="640" height="128" rx="24" fill="#2a1a10"/>
+  <g transform="translate(16 16) scale(0.1875)" fill="none" stroke-linecap="round" stroke-width="46">
+    <path d="M256 76a180 180 0 1 1-156 90" stroke="#ff9a3c"/>
+    <path d="M256 160a96 96 0 1 1-83 48" stroke="#b07cff"/>
+    <path d="M224 206l86 50-86 50z" fill="#ffffff" stroke="none"/>
+  </g>
+  <text x="132" y="62" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#ffffff">Crash Bandicoot</text>
+  <text x="132" y="100" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#ff9a3c">recompiled</text>
+</svg>

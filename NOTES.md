@@ -8,6 +8,16 @@
 - Track 1: 629,623,344 bytes, MD5 c50abf968e9c2edff47ad8235d84c04a, SHA-1 e95b3dd1deebf32f33a7194535353cc8f2d7cab5, CRC-32 fd11eb1e.
 - Serial SCES-00344, volume SCES-00344. Program SCES_003.44: load 0x80010000, entry 0x800407FC, size 0x46800.
 
+## Files (read, 2026-12-28)
+
+`SYSTEM.CNF`, the program, `ZBSPTREE.WAD` (320 MB) and pairs `.NSD` / `.NSF` in `S0` to `S3`. No XA, no STR, no CD audio, no other code file.
+The level archives mix plain pages (magic 0x1234) and compressed ones (0x1235), unlike Crash 2 and 3.
+
+## Level number (read, 2026-12-28)
+
+0x800563F0 = number of the loaded level (the number of its file; 0x19 is the title). 0x800563F4 = level asked for (-1 = none, -2 = special).
+Used by test scripts only.
+
 ## Code
 
 To be studied: other code files (`tools/study/scan_code.py`), overlays and their load addresses, frame step, pads.

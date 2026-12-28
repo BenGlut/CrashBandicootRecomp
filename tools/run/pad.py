@@ -3,7 +3,7 @@
 Made to find a route by looking: send one line with shared/pad_send.sh, look at the picture, send the next. Any game.
 Steps: up down left right cross circle square triangle start select l1 l2 r1 r2 (joined with +), each with :frames (20); wait:N; shot;
 dump (the 2 MB of RAM); keep:<address>=<byte> and drop (a byte written again and again); until:<address>=<word> (at most 5 minutes);
-turbo:1 and turbo:0; stats:<tag> (a line in stats.jsonl); wav:<name>. After each line: logs/pad/last.png and status.txt.
+turbo:1 and turbo:0; stats:<tag> (a line in stats.jsonl); wav:<name>; save:<slot> and load:<slot> (save states); read:<address> (a word, printed in status.txt). After each line: logs/pad/last.png and status.txt.
 It holds the queue of the machine all the time it runs: keep it short, quit as soon as you have looked."""
 import json, os, sys, time
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -26,8 +26,16 @@ def stats(tag):
     row = dict(tag=tag, frame=call('frame')['frame'], time=round(time.time(), 2), pacer=p, interp=call('dirty_ram_stats').get('insns_run'),
                miss=call('dispatch_stats').get('miss_total'), perf=call('perf', window_ms=5000), audio=call('audio_stats'))
     open(f'{OUT}/stats.jsonl', 'a').write(json.dumps(row) + '\n')
+def state(op, slot):
+    if not call('savestate', slot=slot, op=op).get('ok'): sys.exit(f'FAILED: state {op} {slot}')
+    limit = time.time() + 60
+    while call('savestate_status').get('pending'):
+        if time.time() > limit: sys.exit(f'FAILED: state {op} {slot} stays pending')
+        time.sleep(0.1)
+    if not call('savestate_status').get('last_ok'): sys.exit(f'FAILED: state {op} {slot}')
+READ = []
 def status(n):
-    picture(f'{OUT}/last.png'); s = f'{n} frame {call("frame")["frame"]}'
+    picture(f'{OUT}/last.png'); s = f'{n} frame {call("frame")["frame"]}' + ''.join(READ); READ.clear()
     open(f'{OUT}/status.txt', 'w').write(s + '\n'); print(s, flush=True)
 for _ in range(120):
     try: call('frame'); break
@@ -52,6 +60,8 @@ while time.time() - t0 < LIMIT:
             while u32(int(a, 16)) != int(v, 16) and time.time() < end: time.sleep(0.5)
         elif name == 'turbo': call('turbo', enabled=int(n))
         elif name == 'stats': stats(n)
+        elif name in ('save', 'load'): state(name, int(n))
+        elif name == 'read': READ.append(f' {n}={u32(int(n, 16)):#x}')
         elif name == 'wav': print(call('audio_wav', path=f'{OUT}/{n}.wav'), flush=True)
         else:
             if name != 'wait': call('set_input', port=1, buttons=hex(0xFFFF ^ sum(B[x] for x in name.split('+'))))
