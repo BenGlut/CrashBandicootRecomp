@@ -17,6 +17,7 @@ The level archives mix plain pages (magic 0x1234) and compressed ones (0x1235), 
 
 0x800563F0 = number of the loaded level (the number of its file; 0x19 is the title). 0x800563F4 = level asked for (-1 = none, -2 = special).
 Used by test scripts only.
+0x80056390 = pointer to Crash's object; his position x, y, z is at +0x80 of it (seen in N. Sanity Beach, level 0x9; forward = z goes down).
 
 ## Code
 

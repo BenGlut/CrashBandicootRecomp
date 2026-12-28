@@ -1,5 +1,6 @@
 """level.py: N. Sanity Beach on a paused, stepped game (PSX_X_DEBUG_PAUSE=1): entry from the title, pad, save states, Crash's position.
-Memory (NOTES.md): the level number 0x800563F0 (0x19 title and map, 0x9 N. Sanity Beach); Crash x, y, z at 0x800926CC (forward = z goes down)."""
+Memory (NOTES.md): the level number 0x800563F0 (0x19 title and map, 0x9 N. Sanity Beach); the pointer to Crash's object 0x80056390,
+his x, y, z at +0x80 of it (forward = z goes down)."""
 import struct, sys, time
 from dbg import call, picture
 B = dict(start=0x8, up=0x10, right=0x20, down=0x40, left=0x80, cross=0x4000, square=0x8000, circle=0x2000)
@@ -14,7 +15,9 @@ class Game:
         return r
     def read(self, a, n): return bytes.fromhex(call('read_ram', addr=hex(a), len=n)['hex'])
     def level(self): return struct.unpack('<I', self.read(0x800563F0, 4))[0]
-    def pos(self): return struct.unpack('<3i', self.read(0x800926CC, 12))
+    def pos(self):
+        p = struct.unpack('<I', self.read(0x80056390, 4))[0]
+        return struct.unpack('<3i', self.read(p + 0x80, 12)) if 0x80000000 <= p < 0x80200000 else (0, 0, 0)
     def pad(self, keys): self.ok(call('set_input', port=1, buttons=hex(0xFFFF ^ sum(B[k] for k in keys.split('+') if k != '-')), connected=1))
     def step(self, n):
         while n > 0:
