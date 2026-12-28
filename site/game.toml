@@ -1,3 +1,4 @@
+# Facts for the public site. "played" = the game was played on that system; "built" = a kit was built and checked there; "not tested" = neither.
 schema = 1
 id = "crash-bandicoot"
 name = "Crash Bandicoot Recompiled"
@@ -6,7 +7,7 @@ year = 1996
 serial = "SCES-00344"
 region = "Europe (PAL)"
 languages = ["en"]
-summary = "Crash Bandicoot, from your own disc."
+summary = "The first Crash Bandicoot on your computer, native code built from your own disc."
 saves = "saves` / `build-release/saves"
 after_build = ["Confirm BIOS and Disc", "PLAY"]
 
@@ -14,7 +15,7 @@ after_build = ["Confirm BIOS and Disc", "PLAY"]
 cue = 1
 bin = 1
 chd = false
-note = ""
+note = "European disc SCES-00344 only."
 
 [exe]
 macos = "Crash_Bandicoot"
@@ -32,13 +33,50 @@ memory = ""
 measured_on = ""
 
 [systems]
-macos = "not tested"
+macos = "built"
 windows = "not tested"
 linux = "not tested"
 
+[hd]
+method = "none"
+switch = ""
+command = ""
+ai_pass = false
+time = ""
+size = ""
+needs = []
+
+[[adds]]
+id = "computer"
+text = "Crash's first adventure as native code: a program of its own, not an emulator"
+
+[[adds]]
+id = "disc"
+text = "A free BIOS comes with the kit: no PlayStation BIOS is needed"
+
+[[controls]]
+pad = "D-pad"
+action = "Move; choose in the menus"
+
+[[controls]]
+pad = "Cross"
+action = "Jump; confirm in the menus"
+
+[[controls]]
+pad = "Square"
+action = "Spin"
+
+[[controls]]
+pad = "Start"
+action = "Pause"
+
 [[status]]
-area = "The whole game"
+area = "Title menu, New Game, map, N. Sanity Beach"
+state = "Run by test scripts on macOS, not played by a person"
+
+[[status]]
+area = "Saving and loading"
 state = "Not tested yet"
 
 [[known_issues]]
-text = "Not built or played yet."
+text = "The later levels were not played through."

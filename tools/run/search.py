@@ -7,24 +7,32 @@ import json, os, sys, time
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.insert(0, os.path.join(W, 'tools', 'run'))
 from dbg import call
-from level import Game, MOVES
+from level import Game, MOVES, TAIL
 g = Game(); OUT = f'{W}/logs/search'; os.makedirs(OUT, exist_ok=True); PATH = f'{W}/work/path.json'
 MINUTES = float(sys.argv[1] if len(sys.argv) > 1 else 35); T0 = time.time()
 GOOD, LEAST = 380000, 60000
 path = json.load(open(PATH)) if os.path.exists(PATH) else []
 if path: g.load(1)
 else: g.enter_level(); g.save(1)
+def done():
+    json.dump(path, open(PATH, 'w')); g.shot(f'{OUT}/end.png'); print(f'SEARCH OK: level left after {len(path)} moves, now level {g.level():#x}'); sys.exit(0)
 def replay():
-    g.load(1)
-    for m in path: g.run(MOVES[m]) if m in MOVES else g.run([('up', 100), ('-', 700)])
+    """the same play again from the level's start; a move that puts Crash back (a death) cuts the path before it"""
+    while True:
+        g.load(1); g.pad('-'); g.save(9); x, y, z = g.pos()
+        for i, m in enumerate(path):
+            g.run(MOVES[m] + TAIL if m in MOVES else [('up', 100), ('-', 700)]); x1, y1, z1 = g.pos()
+            if g.level() != 0x9: del path[i + 1:]; done()
+            if z1 - z >= 150000 or y1 <= y - 300000:
+                print(f'replay: Crash was put back at move {i + 1}, the path is cut to {max(0, i - 6)}', flush=True); del path[max(0, i - 6):]; break
+            x, y, z = x1, y1, z1
+        else: return
 def alive(z1, y1):
     """A death shows only when the game puts Crash back, about four seconds later: wait that long, spinning now and then against what walks into him."""
     for _ in range(4):
         g.run([('square', 4), ('-', 41)])
         if g.level() != 0x9: return True
     x, y, z = g.pos(); return z - z1 < 150000 and y > y1 - 300000          # put back = z goes up again (he slides on a little after a move)
-def done():
-    json.dump(path, open(PATH, 'w')); g.shot(f'{OUT}/end.png'); print(f'SEARCH OK: level left after {len(path)} moves, now level {g.level():#x}'); sys.exit(0)
 tried = [set() for _ in range(2000)]; replay(); g.save(2); best_z = g.pos()[2]; backs = 0
 while time.time() - T0 < MINUTES * 60:
     d = len(path); x0, y0, z0 = g.pos(); picks = []

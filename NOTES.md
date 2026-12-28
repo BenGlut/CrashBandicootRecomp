@@ -36,3 +36,8 @@ tools/heavy_lock.sh crash1-gen tools/run/generate.sh
 tools/heavy_lock.sh crash1-build tools/run/build.sh
 tools/heavy_lock.sh crash1-first tools/run/run.sh build-release tools/run/first_run.py
 ```
+
+## Replaying a route found with save states
+On the paused, stepped game every `savestate` save or load takes one stepped frame, so the moves a search kept are not the same play when
+they are replayed one after the other: Crash drifts and dies within a few moves. Three neutral frames after each move give the same play
+(measured on 14 moves: same position after every move). `tools/run/level.py` (`TAIL`) does it for `search.py` and `film.py`.

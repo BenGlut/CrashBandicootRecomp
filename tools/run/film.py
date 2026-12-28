@@ -7,13 +7,13 @@ import json, os, sys, zlib
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.insert(0, os.path.join(W, 'tools', 'run'))
 from dbg import call
-from level import Game, MOVES
+from level import Game, MOVES, TAIL
 if len(sys.argv) < 2: sys.exit(__doc__)
 OUT = os.path.abspath(sys.argv[1]); NEED = 50 * int(sys.argv[2] if len(sys.argv) > 2 else 30); os.makedirs(f'{OUT}/frames', exist_ok=True)
-g = Game(); g.ok(call('pause')); g.load(1); g.step(2)
+g = Game(); g.ok(call('pause')); g.load(1); g.pad('-'); g.save(9)
 runs = []; total = 0
 for m in json.load(open(f'{W}/work/path.json')):
-    for keys, n in MOVES.get(m, []):
+    for keys, n in MOVES.get(m, []) and MOVES[m] + TAIL:
         n = min(n, NEED - total); total += n
         if n: runs.append((keys, n))
 if total < NEED: sys.exit(f'FAILED: the path is only {total} pictures long')
