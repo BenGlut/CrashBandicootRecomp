@@ -57,6 +57,8 @@ Captured from this port, at four times the console's resolution. Scripts played 
 | Sound and speed | 20 minutes from the macOS kit on a Mac mini, 10 levels: 0 sound gaps, never under 49.7 screen refreshes a second (a European console has 50; the game draws a new picture every second one, 25 a second) |
 | Saving and loading | A game saved on the memory card, closed, started again and loaded: 1 level of 32, the map open on level 2. The save is offered at the end of a bonus round; the script opened that round with one memory write (it had not collected the three Tawna tokens), then played it with the controller. The password screen was not tested |
 
+On a Windows 11 PC (Core i5-6500, Intel HD Graphics 530) a script built the 0.1.0 kit and played the first steps of N. Sanity Beach (speed
+and sound were not measured there).
 On Linux: installed from the kit on a fresh Ubuntu 24.04 (x86-64) with the packages below; the game starts. Speed, sound and a
 graphics card were not tested there.
 
