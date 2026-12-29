@@ -57,8 +57,12 @@ Captured from this port, at four times the console's resolution. Scripts played 
 | Every level file of the disc, bosses included | All 43 load from the map and show; no code was left untranslated. They were not played through |
 | Sound and speed | 20 minutes from the macOS kit with HD Textures at 4x on a Mac mini (M4), 10 levels: 0 sound gaps, never under 49.7 screen refreshes a second (a European console has 50; the game draws a new picture every second one, 25 a second), about 800 MB of memory at the end |
 | Updating from 0.1.0 | The new kit unzipped over the old folder asks to rebuild; the memory card and a save state made with 0.1.0 load; the program is the same as in a new install |
-| Windows and Linux | Windows: the kit's start check passes on a clean machine without a disc; the game was not built or played there. Linux: on Ubuntu 24.04 in a container, the kit built the game through its setup window and ran it with a software picture; speed, sound and HD textures were not checked there |
 | Saving and loading | A game saved on the memory card, closed, started again and loaded: 1 level of 32, the map open on level 2. The save is offered at the end of a bonus round; the script opened that round with one memory write (it had not collected the three Tawna tokens), then played it with the controller. The password screen was not tested |
+
+On Windows: the kit's start check passes on a clean machine without a disc. On a Windows 11 PC (Core i5-6500, Intel HD Graphics 530) a
+script built the 0.1.0 kit and played the first steps of N. Sanity Beach (speed and sound were not measured there).
+On Linux: on Ubuntu 24.04 (x86-64) with the packages below, the kit built the game through its setup window and ran it with a software
+picture. Speed, sound, HD textures and a graphics card were not tested there.
 
 This is an **early version**. Scripts played it; no person has played it yet. No higher frame rate: the game runs as on the console,
 drawn at a higher resolution. [HD textures](#hd-textures) are a switch, off until you turn it on. Tell us how far you get: [open an issue](https://github.com/BenGlut/CrashBandicootRecomp/issues)

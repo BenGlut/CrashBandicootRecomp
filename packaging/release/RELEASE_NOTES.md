@@ -19,8 +19,8 @@ N. Sanity Beach played to its end, the Ripper Roo boss and the start of seven ot
 (M4), 10 levels: 0 sound gaps, never under 49.7 screen refreshes a second (of 50), about 800 MB of memory at the end. An update from 0.1.0:
 the memory card and a save state load.
 
-**Not tested:** the other levels and the password screen. On Windows only the kit's start check ran (no disc). On Linux the kit built the
-game and ran it in a container with a software picture: speed, sound and HD textures not checked there. No person has played it yet.
+**Not tested:** the other levels and the password screen. On Windows only the kit's start check ran (no disc); 0.1.0 was built and
+started on a Windows 11 PC. On Linux the kit built the game and ran it with a software picture: speed, sound and HD textures not checked there. No person has played it yet.
 
 **Known:** the loading pictures stay as on the console. A save state made with 0.1.0 may show the original textures until the next level.
 
