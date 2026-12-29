@@ -58,3 +58,45 @@ tried from a save state, then replayed from a new game. A new game is the same p
 ## Music (measured, 2026-12-29, measure program, Mac mini)
 Sound output over 20 s: title -25.6 dBFS (peak 24006 of 32767), N. Sanity Beach with Crash standing still -21.1 dBFS (peak 29677). Seconds of
 complete silence come while the game loads. Not compared with the level of the original console.
+
+## HD textures: what the disc holds (2026-12-29)
+
+`tools/assets/crash1_textures.py` reads every texture from the disc; `crash1_hdpack.py` makes the pack with the common DualPass HD tool
+(`dualpass.py`, `dualpass_dml.py`: copies of the framework's, not edited here). Structures read in the public sources of CrashEdit and of the
+c1 reimplementation, then checked against the names the running game asked for.
+
+- **Disc:** 44 level archives (`*.NSF`) of 64 KiB chunks; chunks with magic 0x1235 are packed. 151 texture pages (chunk type 1, uploaded whole,
+  256 x 128 words). `ZBSPTREE.WAD` (320 MB) is no texture source: no chunk headers in it (one sector in 16 sampled).
+- **Page textures:** described by model entries (type 2), scenery (type 3) and animations in script entries (type 11: sprites, fonts, screen
+  pieces). About 6,400 pictures. An animated scenery face (flag: low byte of its word) has one colour word, then one place word a frame,
+  twice as many frames as its mask counts (waterfalls, water, fire).
+- **Title and map screens:** not pages but 16 x 16 tiles of 8 bits (entry type 15, 32 columns), palettes in type 18, the screen described by
+  type 17. Each tile is uploaded alone (8 words x 16 lines): 1,200 pictures. The AI pass sees the neighbouring tiles.
+- **Engine names:** the palette hash covers the palette from its first entry, over as many entries as the used range is long (not from the
+  lowest used entry). `xxh3.py` matches the engine's copy (`tools/assets/test_xxh3.py`).
+- **Loading screens:** 39 of the 44 `*.NSD` end with a 432 x 144 picture of 8 bits and its palette of 256 colours. The game turns it into
+  16 bits and writes it straight into the frame buffer (rows of 8 lines, `LoadImage` to x 552): not a texture, so no pack replaces it.
+- **Empty tiles** of the screens are in the pack too: they show nothing, but without them they count as misses.
+- **Pack:** 7,598 pictures, all with both passes, about 230 MB, 88 s on a Mac mini (M6).
+
+### The engine and pages past the right edge
+
+8-bit pages at VRAM x 960 reach past x 1024. The engine refused them whole (`query_rect` of `hashed_texture_pack.cpp`), even when the draw
+read nothing past the edge: level 05 stayed at 81 % with every picture in the pack. Fixed in our engine branch (only the texels read must
+stay inside). Found by printing each draw left original in a diagnostic build.
+
+### Save states
+
+A state loaded restages video memory, and a `texupload` pack then forgot every upload (original textures until the next level). Engine fix
+of Crash 3 0.4.0 taken (`.hdres` sidecar). Level 16: 1354 of 1354 draws in HD before a save, 1364 of 1364 after loading it.
+Switching the pack off and on in a running level (debug command only) still leaves the pages already loaded in the original textures.
+
+### Dithering
+
+Compared in five levels with HD on (rule C92): "on" (the console's grid) leaves a visible pattern on pale skies and dark rocks at 4x;
+"fine" and "off" look clean, with no bands in "off" either. `game.toml` says "fine": it keeps the console's smoothing of gradients.
+
+### Counting
+
+`tools/run/coverage.py` (rule C29): a stepped run from power on; levels are opened by writing 0x800563F4. `tools/run/hd_state.sh` chooses
+the pack. A headless game counts nothing (software renderer): use the hidden window.

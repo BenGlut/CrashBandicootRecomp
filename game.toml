@@ -42,6 +42,8 @@ overlay_cache = true
 [video]
 renderer = "opengl"
 aspect_ratio = "4:3"
+# the console's dot pattern drawn one screen dot wide: at 4x its own grid ("on") shows in the sky and dark rocks
+dithering = "fine"
 
 [controller]
 default_mode = "digital"

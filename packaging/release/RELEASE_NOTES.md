@@ -1,18 +1,24 @@
-Crash Bandicoot Recompiled 0.1.0: the first public version. For the European disc (SCES-00344).
+Crash Bandicoot Recompiled 0.2.0: HD textures made from your disc. For the European disc (SCES-00344).
 
 **Install:** unpack your system's kit, start `Crash_Bandicoot`, choose your own `.cue`, then "Generate & rebuild". No game data included;
 no PlayStation BIOS needed (OpenBIOS is bundled).
 
-**What it has:** the game as native code, drawn at a higher resolution than the console's.
+**Updating from 0.1.0:** unzip into your folder and start the game. The setup window asks to rebuild; keep a copy of your memory cards.
 
-**Tested on macOS (Apple Silicon) by scripts, not by a person:** set-up from the kit, title menu, New Game, map; N. Sanity Beach from a new
-game to its end screen; a game saved on the memory card, loaded again after a restart (the bonus round that offers the save was opened by one
-memory write); 20 minutes on ten level files (nine of them asked from the map by a memory write), no sound gap, never under 49.7 screen
-refreshes a second (a European console has 50; the game draws 25 pictures a second), no untranslated code. All 43 level files load from the map and show.
+**New**
 
-**Not tested:** the password screen; the other levels were not played through; the Windows and Linux kits were not played.
+- "HD Textures (from your disc)" on the Mods page: the game's textures made 4 times larger on your computer (DualPass HD: a sharp
+  enlargement, then an AI upscaler on your graphics card). About 230 MB, about 2 minutes on a Mac mini (M6). Off until you turn it on.
 
-**Good to know:** the set-up needs Python 3.11 or newer on macOS and Linux. Save states may
-not load in a later version.
+**Changed**
+
+- The console's dithering is drawn one screen dot wide: no visible pattern on pale skies and dark rocks.
+
+**Measured** by script, HD Textures at 4x, Mac mini (M6): 99.5 to 100 % of the textured drawing in HD over the title, the map,
+N. Sanity Beach played to its end, the Ripper Roo boss and the start of seven other levels.
+
+**Not tested:** the other levels, the password screen, Windows and Linux (kits only built and checked). No person has played it yet.
+
+**Known:** the loading pictures stay as on the console. A save state made with 0.1.0 may show the original textures until the next level.
 
 Changes: CHANGELOG.md.

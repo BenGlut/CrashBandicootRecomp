@@ -1,0 +1,69 @@
+{
+ "version": "0.2.0",
+ "where": "the build of the working tree (counted with engine 5749b720; 315e3cd6 adds save states only, level 16 counted again: 100 %), Mac mini (M6), OpenGL, hidden window, stepped by script from power on",
+ "scenes": {
+  "start and title": [
+   1125286,
+   1127240
+  ],
+  "after New Game (title to map)": [
+   201781,
+   202805
+  ],
+  "level 09 N. Sanity Beach played": [
+   1200371,
+   1200371
+  ],
+  "end screen": [
+   204529,
+   204529
+  ],
+  "level 0C": [
+   480298,
+   480298
+  ],
+  "level 0F": [
+   384633,
+   384633
+  ],
+  "level 0E": [
+   451545,
+   451545
+  ],
+  "level 05": [
+   290827,
+   290827
+  ],
+  "level 16": [
+   310670,
+   310670
+  ],
+  "level 1E": [
+   316228,
+   316228
+  ],
+  "level 20": [
+   397834,
+   397834
+  ],
+  "boss Ripper Roo (17)": [
+   352791,
+   352791
+  ]
+ },
+ "counter": "applied_draws",
+ "files": {
+  "looked_at": 91,
+  "with_pictures": 83,
+  "read_by_the_tool": 44
+ },
+ "left_out": [
+  "the 39 loading pictures (at the end of S*.NSD): the game writes them straight into the picture on screen, not as textures",
+  "ZBSPTREE.WAD, SYSTEM.CNF and the program hold no picture (no chunk headers in the WAD, no TIM picture in the program)"
+ ],
+ "passes": {
+  "both": 7598,
+  "first_only": 0,
+  "original": 39
+ }
+}

@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>The 1996 PlayStation platform game, running as a native program on your computer.</b><br>
-  High resolution, original speed, no BIOS to find. Built from <i>your own</i> disc.
+  High resolution, HD textures made from your disc, no BIOS to find. Built from <i>your own</i> disc.
 </p>
 
 <p align="center">
@@ -31,6 +31,7 @@
 
 - [What it looks like](#what-it-looks-like)
 - [What works](#what-works)
+- [HD textures](#hd-textures)
 - [Play in four steps](#play-in-four-steps)
 - [Controls](#controls)
 - [Troubleshooting](#troubleshooting)
@@ -57,9 +58,26 @@ Captured from this port, at four times the console's resolution. Scripts played 
 | Sound and speed | 20 minutes from the macOS kit on a Mac mini, 10 levels: 0 sound gaps, never under 49.7 screen refreshes a second (a European console has 50; the game draws a new picture every second one, 25 a second) |
 | Saving and loading | A game saved on the memory card, closed, started again and loaded: 1 level of 32, the map open on level 2. The save is offered at the end of a bonus round; the script opened that round with one memory write (it had not collected the three Tawna tokens), then played it with the controller. The password screen was not tested |
 
-This is an **early version**. Scripts played it; no person has played it yet. No higher frame rate and no HD textures: the game runs as on
-the console, drawn at a higher resolution. Tell us how far you get: [open an issue](https://github.com/BenGlut/CrashBandicootRecomp/issues)
+This is an **early version**. Scripts played it; no person has played it yet. No higher frame rate: the game runs as on the console,
+drawn at a higher resolution. [HD textures](#hd-textures) are a switch, off until you turn it on. Tell us how far you get: [open an issue](https://github.com/BenGlut/CrashBandicootRecomp/issues)
 with your system and the place in the game.
+
+## HD textures
+
+**HD Textures (from your disc).** The game's textures, made 4 times larger on your computer from your own disc. No artwork is downloaded
+and no picture of the game is in this project.
+
+1. In the launcher, open **Mods** and turn **HD Textures (from your disc)** on.
+2. Press **Play**. The first time, the pack is made from your disc (about 230 MB): about 2 minutes on a Mac mini (M6).
+
+Every picture goes through two passes ([DualPass HD](tools/assets/dualpass.py)): a sharp enlargement, then an AI upscaler
+(Real-ESRGAN) running on your graphics card. The second pass needs Vulkan or Metal; the textures need OpenGL.
+
+A save state keeps the picture in HD when it is loaded. The loading pictures, one per level, stay as on the console: the game writes them straight to the screen, not as textures.
+
+**How much shows in HD.** Counted by script on a Mac mini (M6) at 4x, with 0.2.0: 99.5 to 100 % of what is drawn with a texture uses the
+new one, over the title and the map, N. Sanity Beach played to its end, the Ripper Roo boss and the start of seven other levels
+(numbers in [docs/hd-coverage.json](docs/hd-coverage.json)). The other levels were not counted.
 
 ## Play in four steps
 
