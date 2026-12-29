@@ -10,6 +10,14 @@ MOVES = {'U': [('up', 32)], 'J': [('up+cross', 22), ('up', 18)], 'S': [('up+squa
 # The bonus rounds are seen from the side: forward is right.
 SIDE = {'bR': [('right', 32)], 'br': [('right', 14)], 'bJ': [('right+cross', 22), ('right', 18)], 'bj': [('right+cross', 10), ('right', 20)],
         'bH': [('cross', 14), ('right+cross', 10), ('right', 20)], 'bU': [('cross', 22), ('-', 30)], 'bW': [('-', 30)], 'bL': [('left', 16)]}
+# 'J2' a higher jump (the button held), 'JJ' two hops, 'l' 'r' a small step aside, 'WW' a long wait for what moves; 'b..' the same in a bonus round
+MOVES.update({'J2': [('up+cross', 34), ('up', 8)], 'JJ': [('up+cross', 20), ('up', 6), ('up+cross', 20), ('up', 6)], 'l': [('left', 8)], 'r': [('right', 8)], 'WW': [('-', 55), ('up', 10)]})
+SIDE.update({'bJ2': [('right+cross', 34), ('right', 8)], 'bJJ': [('right+cross', 20), ('right', 6), ('right+cross', 20), ('right', 6)], 'bl': [('left', 8)], 'br1': [('right', 6)]})
+MOVES.update({'JL': [('up+cross', 34), ('up+left', 10)], 'JR': [('up+cross', 34), ('up+right', 10)], 'WJ': [('-', 40), ('up+cross', 30), ('up', 8)]})
+# for stairs and ledges: back off then jump from a run, or a short run first
+MOVES.update({'BJ': [('down', 10), ('-', 6), ('up+cross', 30), ('up', 14)], 'UJ': [('up', 8), ('up+cross', 30), ('up', 10)], 'JW': [('up+cross', 30), ('-', 20)]})
+# the foot of N. Sanity Beach's exit, then the step onto it
+MOVES.update({'AP': [('up+cross', 40), ('up+left', 40), ('up', 40)], 'EX': [('down', 20), ('-', 8), ('right', 8), ('-', 6), ('up+cross', 14), ('up', 6), ('-', 240)]})
 MOVES_BACK = tuple(MOVES)
 MOVES.update(SIDE)
 # search.py saves and loads states between two moves: a continuous replay is the same play only with these neutral frames after each
@@ -46,6 +54,17 @@ class Game:
     def save(self, slot): self.state('save', slot)
     def load(self, slot): self.state('load', slot)
     def shot(self, path): self.step(2); picture(path); self.step(2)
+    def new_game(self, early=0):
+        """from a fresh start to N. Sanity Beach, the same every time: pause as soon as the game answers, then everything is counted in
+        stepped pictures (start it with GAME_WINDOW=--headless, which runs as fast as the computer can)"""
+        self.ok(call('pause')); f = call('frame')['frame']
+        if f > 2800: sys.exit(f'FAILED: paused too late, at picture {f}')
+        self.step(2900 - f); self.run([('cross', 8), ('-', 500), ('cross', 8)])
+        for _ in range(300):
+            self.run([('-', 10)])
+            if self.level() == 0x9: break
+        else: sys.exit('FAILED: N. Sanity Beach never came')
+        self.run([('-', 700 - early)])
     def enter_level(self):
         """title, START, the map, N. Sanity Beach, 700 frames: the same way every time, counted in stepped frames"""
         call('turbo', enabled=1); limit = time.time() + 300

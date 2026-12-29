@@ -72,7 +72,7 @@ action = "Pause"
 
 [[status]]
 area = "Title menu, New Game, map, N. Sanity Beach"
-state = "Run by test scripts from the macOS kit, not played by a person. N. Sanity Beach: played by a script from its start into its bonus round"
+state = "Run by test scripts from the macOS kit, not played by a person. N. Sanity Beach: played from a new game to its end screen"
 
 [[status]]
 area = "Speed and sound"
@@ -84,10 +84,7 @@ state = "N. Sanity Beach from the map; then level files 0A (Papu Papu), 03, 05, 
 
 [[status]]
 area = "Saving and loading"
-state = "Not proven: the save screen of a bonus round was reached by a memory write, but no menu and no password came up; nothing was saved or loaded"
+state = "Saved on the memory card, game restarted, loaded: 1 level of 32. The script opened the bonus round that offers the save with one memory write, then played it"
 
 [[known_issues]]
-text = "No level was played to its end in the tests."
-
-[[known_issues]]
-text = "Saving and loading were not proven in the tests."
+text = "The password screen was not tested."

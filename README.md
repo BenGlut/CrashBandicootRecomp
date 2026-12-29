@@ -52,10 +52,10 @@ Captured from this port, at four times the console's resolution. Scripts played 
 | Area | State |
 |---|---|
 | Title menu, New Game, island map | Seen, run by scripts on macOS |
-| N. Sanity Beach | Played by a script from its start into its bonus round. Not played to its end |
+| N. Sanity Beach | On the game the macOS kit builds, a script played it from a new game to its end screen with the controller only (62 moves): no unknown code |
 | Every level file of the disc, bosses included | All 43 load from the map and show; no code was left untranslated. They were not played through |
 | Sound and speed | 20 minutes from the macOS kit on a Mac mini, 10 levels: 0 sound gaps, never under 49.7 pictures of the game a second (the European disc runs at 50) |
-| Saving | **Not proven.** The game's save screen ("SAVE POINT, 0% COMPLETE!") was reached in a bonus round by a memory write, but no save menu opened and no password was shown: nothing was saved or loaded |
+| Saving and loading | A game saved on the memory card, closed, started again and loaded: 1 level of 32, the map open on level 2. The save is offered at the end of a bonus round; the script opened that round with one memory write (it had not collected the three Tawna tokens), then played it with the controller. The password screen was not tested |
 
 This is an **early version**. Scripts played it; no person has played it yet. No higher frame rate and no HD textures: the game runs as on
 the console, drawn at a higher resolution. Tell us how far you get: [open an issue](https://github.com/BenGlut/CrashBandicootRecomp/issues)

@@ -5,7 +5,7 @@
 # as fast as it can: no speed measured there counts. GAME_WINDOW=--headless asks for that at once.
 # PSX_VSYNC=0: with the screen of the computer asleep, a picture that waits for the screen never comes and the game stops after a few frames.
 # PSX_X_INPUT_INJECT_FULL=1: the script may plug the pads in; without it a computer with no pad gives the game none.
-source "$(dirname "$0")/env.sh"; DIR="$1"; SCRIPT="$2"; shift 2; rm -rf logs/shots logs/walk; mkdir -p logs/shots saves-test
+source "$(dirname "$0")/env.sh"; DIR="$1"; SCRIPT="$2"; shift 2; rm -rf logs/shots logs/walk; mkdir -p logs/shots saves-test$SAVES      # SAVES=-x: its own cards and save states, for two runs at once
 export PSX_VSYNC=0 PSX_X_INPUT_INJECT_FULL=1 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_DEBUG_SERVER=1 PSX_INTERNAL_RESOLUTION="${IR:-native}" PSX_AA_MODE=off
 [ -n "${IR:-}" ] || export PSX_SUPERSAMPLE=1.0      # IR=4x: four times the console's resolution (films, pictures)
 listening() { lsof -nP -iTCP:"${PSX_PORT:-4481}" -sTCP:LISTEN >/dev/null 2>&1; }
@@ -13,7 +13,7 @@ listening && { echo "the debug port is in use"; exit 1; }
 CUE="$(ls ISO/*.cue | head -1)"; G=""; trap '[ -n "$G" ] && { kill $G 2>/dev/null; wait $G 2>/dev/null; }' EXIT
 start() {                                   # 0 = the game runs and its debug server listens
   echo "window: $1"
-  ( cd "$DIR" && exec ./Crash_Bandicoot --no-launcher "$1" --game game.toml --disc "$W/$CUE" --memcard-dir "$W/saves-test" --debug-port "${PSX_PORT:-4481}" ) > logs/game.log 2>&1 &
+  ( cd "$DIR" && exec ./Crash_Bandicoot --no-launcher "$1" --game game.toml --disc "$W/$CUE" --memcard-dir "$W/saves-test$SAVES" --debug-port "${PSX_PORT:-4481}" ) > logs/game.log 2>&1 &
   G=$!
   for _ in $(seq 120); do listening && return 0; kill -0 $G 2>/dev/null || return 1; sleep 0.5; done
   return 1

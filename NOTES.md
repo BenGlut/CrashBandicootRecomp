@@ -42,12 +42,18 @@ On the paused, stepped game every `savestate` save or load takes one stepped fra
 they are replayed one after the other: Crash drifts and dies within a few moves. Three neutral frames after each move give the same play
 (measured on 14 moves: same position after every move). `tools/run/level.py` (`TAIL`) does it for `search.py` and `film.py`.
 
-## The save screen (seen, 2026-12-29)
-The save is offered at the end of Tawna's bonus round (level 0x24 for N. Sanity Beach, side view, forward = x goes up). Test shortcut: from the
-map, ask for 0x24 by a memory write, then carry Crash along x by writing his position (+0x80) every two pictures, 262 steps of 12000. The screen
-"SAVE POINT, 0% COMPLETE!" comes up with Tawna and a stone platform. No button opened a menu there, no password was shown, and every place
-tried to drop Crash either kept that screen or lost him (back to the map). So nothing was saved. To try next: find the platform object in
-memory and land Crash on it from above, or play the round's own end with the pad.
+## The save (proven, 2026-12-29)
+The save is offered at the end of Tawna's bonus round (level 0x24 for N. Sanity Beach, side view, forward = x goes up). The round has depth:
+its save platform stands behind the line Crash walks on (platform at x 2.45 million, z about -280000). Walk to it, then up and jump; "SAVE
+POINT" shows, and about 20 seconds later the memory card menu opens. Earlier attempts only jumped along x and never landed on it.
+`tools/run/save_proof.py` does it: N. Sanity Beach to its end, level 2 entered from the map, the round asked by one memory write to
+0x800563F4 (the three tokens were not collected), played with the pad, saved in block 1; a second start loads it. A save made in a round
+counts the levels finished before the one it was asked from: asked from level 1 it holds 0 of 32, from level 2 it holds 1 of 32.
+
+## N. Sanity Beach to its end (proven, 2026-12-29)
+`tools/run/play_n_sanity.py`: 62 moves from a new game, pad only, to the end screen (level 0x2D). The moves were found in short pieces, each
+tried from a save state, then replayed from a new game. A new game is the same play every time when the game starts paused and is stepped
+(`Game.new_game`).
 
 ## Music (measured, 2026-12-29, measure program, Mac mini)
 Sound output over 20 s: title -25.6 dBFS (peak 24006 of 32767), N. Sanity Beach with Crash standing still -21.1 dBFS (peak 29677). Seconds of
