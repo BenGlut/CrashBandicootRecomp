@@ -8,6 +8,7 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
   texture the disc describes (levels, bosses, menus, the title and map screens) is enlarged 4 times in two passes, DualPass HD. The loading pictures stay as on the console.
 - The console's dithering is drawn one screen dot wide ("fine"): no visible pattern at high resolution.
 - Engine: with HD textures, the picture stays in HD after a save state is loaded.
+- A new kit unzipped over an older folder asks to rebuild (0.1.0 did not have the check: without it the old game kept starting).
 - Engine: HD is no longer lost on texture pages at the right edge of video memory (a fifth of what level 05 draws).
 
 ## 0.1.0 (2026-12-29)

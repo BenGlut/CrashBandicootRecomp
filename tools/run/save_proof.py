@@ -60,5 +60,6 @@ for up, on in ((22, 4), (34, 2), (22, 12), (10, 8), (34, 24)):        # the plat
 else: sys.exit('FAILED: not on the save platform')
 g.run([('-', 1200)]); g.shot(f'{OUT}/menu.png')                       # "select block for saved game"
 g.run([('cross', 8), ('-', 500)]); g.shot(f'{OUT}/saved.png')
-if b'BESCES-00344' not in open(f'{W}/saves-test{os.environ.get("SAVES", "")}/card1.mcd', 'rb').read(): sys.exit('FAILED: no save on the card')
+card = os.environ.get('CARD') or f'{W}/saves-test{os.environ.get("SAVES", "")}/card1.mcd'      # CARD: a kit's card
+if b'BESCES-00344' not in open(card, 'rb').read(): sys.exit('FAILED: no save on the card')
 known(); print(f'SAVE OK: {len(path)} moves in the bonus round, saved in block 1 of the memory card')
