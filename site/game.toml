@@ -25,7 +25,7 @@ linux = "Crash_Bandicoot"
 [tools]
 macos = ["xcode-select --install", "brew install cmake ninja python"]
 windows = []
-linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
+linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang", "development files of zlib, OpenGL, X11, Wayland and the sound system (the Ubuntu 24.04 command is in the README)"]
 
 [build]
 time = ""
@@ -34,8 +34,8 @@ measured_on = ""
 
 [systems]
 macos = "played"
-windows = "not tested"
-linux = "not tested"
+windows = "built"
+linux = "built"
 
 [hd]
 method = "none"
