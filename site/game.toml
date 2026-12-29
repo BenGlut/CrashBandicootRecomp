@@ -76,11 +76,11 @@ state = "Run by test scripts from the macOS kit, not played by a person. N. Sani
 
 [[status]]
 area = "Speed and sound"
-state = "20 minutes from the macOS kit on a Mac mini: no sound gap, never under 49.7 pictures of the game a second (the disc runs at 50), no untranslated code"
+state = "20 minutes from the macOS kit on a Mac mini: no sound gap, full speed (the game draws 25 pictures a second), no untranslated code"
 
 [[status]]
 area = "Ten levels of the 20-minute test"
-state = "N. Sanity Beach from the map; then level files 0A (Papu Papu), 03, 05, 0E, 11, 16, 1D, 22 and 26, each asked from the map by a memory write and moved in for two minutes"
+state = "N. Sanity Beach, then Papu Papu and eight other levels, each opened from the map by a memory write and moved in for two minutes"
 
 [[status]]
 area = "Saving and loading"
