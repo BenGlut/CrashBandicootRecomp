@@ -39,18 +39,23 @@
 
 ## What it looks like
 
-Captured from this port, at four times the console's resolution. Scripts played these scenes.
+Captured from this port, at four times the console's resolution. Scripts played these scenes; the last three levels were opened from the map by a memory write.
 
 | | |
 |:---:|:---:|
 | <img src="docs/screenshots/title.jpg" alt="The title menu with Start, Load Game, Password and Options" width="380"><br>Title menu | <img src="docs/screenshots/map.jpg" alt="The island map with N. Sanity Beach" width="380"><br>The map |
 | <img src="docs/screenshots/beach.jpg" alt="Crash on the sand among crates" width="380"><br>N. Sanity Beach | <img src="docs/screenshots/path.jpg" alt="Crash runs along a log over a river" width="380"><br>A river level |
+| <img src="docs/screenshots/boss.jpg" alt="Crash faces the first boss, Papu Papu, in a round hut" width="380"><br>A boss | <img src="docs/screenshots/hog.jpg" alt="Crash rides a boar past spiked barriers" width="380"><br>A ride on the boar |
 
 ## What works
 
 | Area | State |
 |---|---|
-TABLE
+| Title menu, New Game, island map | Seen, run by scripts on macOS |
+| N. Sanity Beach | Played by a script from its start into its bonus round. Not played to its end |
+| Every level file of the disc, bosses included | All 43 load from the map and show; no code was left untranslated. They were not played through |
+| Sound and speed | 20 minutes from the macOS kit on a Mac mini, 10 levels: 0 sound gaps, never under 49.7 pictures of the game a second (the European disc runs at 50) |
+| Saving | **Not proven.** The game's save screen ("SAVE POINT, 0% COMPLETE!") was reached in a bonus round by a memory write, but no save menu opened and no password was shown: nothing was saved or loaded |
 
 This is an **early version**. Scripts played it; no person has played it yet. No higher frame rate and no HD textures: the game runs as on
 the console, drawn at a higher resolution. Tell us how far you get: [open an issue](https://github.com/BenGlut/CrashBandicootRecomp/issues)

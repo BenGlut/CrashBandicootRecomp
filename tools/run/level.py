@@ -7,6 +7,11 @@ MOVES = {'U': [('up', 32)], 'J': [('up+cross', 22), ('up', 18)], 'S': [('up+squa
          'UR': [('up+right', 14), ('up', 18)], 'JS': [('up+cross', 14), ('up+square', 6), ('up', 20)], 'L': [('left', 14), ('up', 18)],
          'R': [('right', 14), ('up', 18)], 'LJ': [('up+cross', 22), ('up+left', 18)], 'RJ': [('up+cross', 22), ('up+right', 18)],
          'W': [('-', 24), ('up', 16)], 'B': [('down', 16), ('up+cross', 24), ('up', 16)]}
+# The bonus rounds are seen from the side: forward is right.
+SIDE = {'bR': [('right', 32)], 'br': [('right', 14)], 'bJ': [('right+cross', 22), ('right', 18)], 'bj': [('right+cross', 10), ('right', 20)],
+        'bH': [('cross', 14), ('right+cross', 10), ('right', 20)], 'bU': [('cross', 22), ('-', 30)], 'bW': [('-', 30)], 'bL': [('left', 16)]}
+MOVES_BACK = tuple(MOVES)
+MOVES.update(SIDE)
 # search.py saves and loads states between two moves: a continuous replay is the same play only with these neutral frames after each
 # move (measured on 14 moves, same positions; without them the play drifts and Crash dies).
 TAIL = [('-', 3)]

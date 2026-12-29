@@ -41,3 +41,14 @@ tools/heavy_lock.sh crash1-first tools/run/run.sh build-release tools/run/first_
 On the paused, stepped game every `savestate` save or load takes one stepped frame, so the moves a search kept are not the same play when
 they are replayed one after the other: Crash drifts and dies within a few moves. Three neutral frames after each move give the same play
 (measured on 14 moves: same position after every move). `tools/run/level.py` (`TAIL`) does it for `search.py` and `film.py`.
+
+## The save screen (seen, 2026-12-29)
+The save is offered at the end of Tawna's bonus round (level 0x24 for N. Sanity Beach, side view, forward = x goes up). Test shortcut: from the
+map, ask for 0x24 by a memory write, then carry Crash along x by writing his position (+0x80) every two pictures, 262 steps of 12000. The screen
+"SAVE POINT, 0% COMPLETE!" comes up with Tawna and a stone platform. No button opened a menu there, no password was shown, and every place
+tried to drop Crash either kept that screen or lost him (back to the map). So nothing was saved. To try next: find the platform object in
+memory and land Crash on it from above, or play the round's own end with the pad.
+
+## Music (measured, 2026-12-29, measure program, Mac mini)
+Sound output over 20 s: title -25.6 dBFS (peak 24006 of 32767), N. Sanity Beach with Crash standing still -21.1 dBFS (peak 29677). Seconds of
+complete silence come while the game loads. Not compared with the level of the original console.
