@@ -61,6 +61,9 @@ complete silence come while the game loads. Not compared with the level of the o
 
 ## HD textures: what the disc holds (2026-12-29)
 
+20-minute test with HD 4x from the 0.2.0 kit on a Mac mini (M4), levels 09 0A 03 05 0E 11 16 1D 22 26: slowest half minute 49.71
+VBlanks a second, 0 sound gaps, 802 MB at the end, 7,598 pictures preloaded (342 MiB, 648 ms).
+
 `tools/assets/crash1_textures.py` reads every texture from the disc; `crash1_hdpack.py` makes the pack with the common DualPass HD tool
 (`dualpass.py`, `dualpass_dml.py`: copies of the framework's, not edited here). Structures read in the public sources of CrashEdit and of the
 c1 reimplementation, then checked against the names the running game asked for.
@@ -77,7 +80,8 @@ c1 reimplementation, then checked against the names the running game asked for.
 - **Loading screens:** 39 of the 44 `*.NSD` end with a 432 x 144 picture of 8 bits and its palette of 256 colours. The game turns it into
   16 bits and writes it straight into the frame buffer (rows of 8 lines, `LoadImage` to x 552): not a texture, so no pack replaces it.
 - **Empty tiles** of the screens are in the pack too: they show nothing, but without them they count as misses.
-- **Pack:** 7,598 pictures, all with both passes, about 230 MB, 88 s on a Mac mini (M6).
+- **Pack:** 7,598 pictures, all with both passes, about 250 MB on disk, 88 s on a Mac mini (M6). From the kit (0.1.0 updated): switch on, pack made, game running 81 s after
+  opening, 7,640 files under mods/, 79,784 of 79,784 draws in HD on the map. `tools/run/kit.sh update|look|hd`.
 
 ### The engine and pages past the right edge
 

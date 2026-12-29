@@ -55,7 +55,9 @@ Captured from this port, at four times the console's resolution. Scripts played 
 | Title menu, New Game, island map | Seen, run by scripts on macOS |
 | N. Sanity Beach | On the game the macOS kit builds, a script played it from a new game to its end screen with the controller only (62 moves): no unknown code |
 | Every level file of the disc, bosses included | All 43 load from the map and show; no code was left untranslated. They were not played through |
-| Sound and speed | 20 minutes from the macOS kit on a Mac mini, 10 levels: 0 sound gaps, never under 49.7 screen refreshes a second (a European console has 50; the game draws a new picture every second one, 25 a second) |
+| Sound and speed | 20 minutes from the macOS kit with HD Textures at 4x on a Mac mini (M4), 10 levels: 0 sound gaps, never under 49.7 screen refreshes a second (a European console has 50; the game draws a new picture every second one, 25 a second), about 800 MB of memory at the end |
+| Updating from 0.1.0 | The new kit unzipped over the old folder asks to rebuild; the memory card and a save state made with 0.1.0 load; the program is the same as in a new install |
+| Windows and Linux | Windows: the kit's start check passes on a clean machine without a disc; the game was not built or played there. Linux: on Ubuntu 24.04 in a container, the kit built the game through its setup window and ran it with a software picture; speed, sound and HD textures were not checked there |
 | Saving and loading | A game saved on the memory card, closed, started again and loaded: 1 level of 32, the map open on level 2. The save is offered at the end of a bonus round; the script opened that round with one memory write (it had not collected the three Tawna tokens), then played it with the controller. The password screen was not tested |
 
 This is an **early version**. Scripts played it; no person has played it yet. No higher frame rate: the game runs as on the console,
@@ -68,7 +70,7 @@ with your system and the place in the game.
 and no picture of the game is in this project.
 
 1. In the launcher, open **Mods** and turn **HD Textures (from your disc)** on.
-2. Press **Play**. The first time, the pack is made from your disc (about 230 MB): about 2 minutes on a Mac mini (M6).
+2. Press **Play**. The first time, the pack is made from your disc (about 250 MB): under 2 minutes on a Mac mini (M6).
 
 Every picture goes through two passes ([DualPass HD](tools/assets/dualpass.py)): a sharp enlargement, then an AI upscaler
 (Real-ESRGAN) running on your graphics card. The second pass needs Vulkan or Metal; the textures need OpenGL.

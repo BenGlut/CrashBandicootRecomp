@@ -42,8 +42,8 @@ method = "switch"
 switch = "HD Textures (from your disc)"
 command = "python3 tools/assets/crash1_hdpack.py \"path/to/your disc.cue\" --out build-release/mods/texture-packs/SCES-00344-dualpass --ai"
 ai_pass = true
-time = "about 2 minutes on a Mac mini (M6)"
-size = "about 230 MB"
+time = "under 2 minutes on a Mac mini (M6)"
+size = "about 250 MB"
 needs = ["OpenGL", "a graphics card with Vulkan or Metal for the second pass"]
 
 [[adds]]
@@ -80,7 +80,7 @@ state = "Run by test scripts from the macOS kit, not played by a person. N. Sani
 
 [[status]]
 area = "Speed and sound"
-state = "20 minutes from the macOS kit on a Mac mini: no sound gap, full speed (the game draws 25 pictures a second), no untranslated code"
+state = "20 minutes from the macOS kit with HD textures at 4x on a Mac mini: no sound gap, full speed (the game draws 25 pictures a second), no untranslated code"
 
 [[status]]
 area = "Ten levels of the 20-minute test"
