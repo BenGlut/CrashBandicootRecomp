@@ -57,6 +57,9 @@ Captured from this port, at four times the console's resolution. Scripts played 
 | Sound and speed | 20 minutes from the macOS kit on a Mac mini, 10 levels: 0 sound gaps, never under 49.7 screen refreshes a second (a European console has 50; the game draws a new picture every second one, 25 a second) |
 | Saving and loading | A game saved on the memory card, closed, started again and loaded: 1 level of 32, the map open on level 2. The save is offered at the end of a bonus round; the script opened that round with one memory write (it had not collected the three Tawna tokens), then played it with the controller. The password screen was not tested |
 
+On Linux: installed from the kit on a fresh Ubuntu 24.04 (x86-64) with the packages below; the game starts. Speed, sound and a
+graphics card were not tested there.
+
 This is an **early version**. Scripts played it; no person has played it yet. No higher frame rate and no HD textures: the game runs as on
 the console, drawn at a higher resolution. Tell us how far you get: [open an issue](https://github.com/BenGlut/CrashBandicootRecomp/issues)
 with your system and the place in the game.
