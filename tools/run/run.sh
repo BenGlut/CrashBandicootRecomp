@@ -3,6 +3,7 @@
 # A game run is heavy: tools/heavy_lock.sh crash1-first tools/run/run.sh build-release tools/run/first_run.py
 # Started over SSH the game may get no window: it is then started again with --headless. The pictures come from the game's video memory, and it runs
 # as fast as it can: no speed measured there counts. GAME_WINDOW=--headless asks for that at once.
+# REQUIRE_WINDOW=1: fail if the requested window cannot start; required for HD proofs.
 # PSX_VSYNC=0: with the screen of the computer asleep, a picture that waits for the screen never comes and the game stops after a few frames.
 # PSX_X_INPUT_INJECT_FULL=1: the script may plug the pads in; without it a computer with no pad gives the game none.
 source "$(dirname "$0")/env.sh"; DIR="$1"; SCRIPT="$2"; shift 2; rm -rf logs/shots logs/walk; mkdir -p logs/shots saves-test$SAVES      # SAVES=-x: its own cards and save states, for two runs at once
@@ -19,9 +20,13 @@ start() {                                   # 0 = the game runs and its debug se
   return 1
 }
 MODE="${GAME_WINDOW:---hidden-window}"
+if [ "${REQUIRE_WINDOW:-0}" = 1 ] && [ "$MODE" = --headless ]; then
+  echo "FAILED: this proof requires an OpenGL window"; exit 1
+fi
 if ! start "$MODE"; then
   echo "the game did not start:"; tail -5 logs/game.log; cp logs/game.log logs/game-first-try.log
   [ "$MODE" = --headless ] && exit 1
+  [ "${REQUIRE_WINDOW:-0}" = 1 ] && exit 1
   kill $G 2>/dev/null; wait $G 2>/dev/null; start --headless || { tail -20 logs/game.log; exit 1; }
 fi
 "$PY" "$SCRIPT" "$@"; RC=$?
